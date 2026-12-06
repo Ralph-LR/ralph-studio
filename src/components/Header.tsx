@@ -15,19 +15,29 @@ export function Header({ activePage, onNavigate, onOpenConceptModal }: HeaderPro
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
+    const scrollEl = document.getElementById('app-scroll-container');
     const onScroll = () => {
-      setScrolled(window.scrollY > 28);
+      const containerTop = scrollEl ? scrollEl.scrollTop : 0;
+      setScrolled(window.scrollY > 24 || containerTop > 24);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    scrollEl?.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      scrollEl?.removeEventListener('scroll', onScroll);
+    };
   }, []);
 
-  // Lock body scroll & close on ESC while mobile drawer is open
+  // Lock body & mobile viewport container scroll & close on ESC while mobile drawer is open
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const prevOverflow = document.body.style.overflow;
+    const scrollEl = document.getElementById('app-scroll-container');
+    const prevInnerOverflow = scrollEl ? scrollEl.style.overflowY : '';
+
     document.body.style.overflow = 'hidden';
+    if (scrollEl) scrollEl.style.overflowY = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileMenuOpen(false);
@@ -36,6 +46,7 @@ export function Header({ activePage, onNavigate, onOpenConceptModal }: HeaderPro
 
     return () => {
       document.body.style.overflow = prevOverflow;
+      if (scrollEl) scrollEl.style.overflowY = prevInnerOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileMenuOpen]);
@@ -64,17 +75,13 @@ export function Header({ activePage, onNavigate, onOpenConceptModal }: HeaderPro
       )}
 
       <header
-        className={`fixed top-0 left-0 right-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-200 lg:bg-transparent lg:px-6 lg:pt-4 ${
-          scrolled || mobileMenuOpen
-            ? 'border-b border-white/10 bg-[#070913]/98 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.92)] lg:border-b-0 lg:shadow-none'
-            : 'border-b border-white/8 bg-[#070913]/92 lg:border-b-0'
+        className={`liquid-glass-header fixed top-0 left-0 right-0 z-50 mt-0 w-full pt-[env(safe-area-inset-top)] transition-colors duration-200 ${
+          scrolled || mobileMenuOpen ? 'bg-[#080A0F]/98' : 'bg-[#080A0F]/95'
         }`}
       >
         <div
-          className={`liquid-glass-header liquid-glass-sheen mx-auto max-w-[1200px] transition-all duration-200 lg:rounded-2xl ${
-            scrolled
-              ? 'px-4 py-2.5 sm:px-5'
-              : 'px-4 py-3 sm:px-6'
+          className={`mx-auto max-w-[1200px] transition-all duration-200 ${
+            scrolled ? 'px-4 py-2.5 sm:px-6' : 'px-4 py-3.5 sm:px-6'
           }`}
         >
           <div className="flex items-center justify-between gap-4 lg:gap-8">

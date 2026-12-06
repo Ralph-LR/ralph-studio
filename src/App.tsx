@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import {
@@ -26,45 +26,63 @@ export default function App() {
   const [conceptModalOpen, setConceptModalOpen] = useState(false);
   const [conceptContext, setConceptContext] = useState<string | undefined>(undefined);
   const [draftBrief, setDraftBrief] = useState<DraftBrief | null>(null);
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
+
+  const resetScrollTopInstant = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, []);
 
   useEffect(() => {
     const onHashChange = () => {
       setActivePage(readHashPage());
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      resetScrollTopInstant();
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+  }, [resetScrollTopInstant]);
 
-  const navigateTo = useCallback((page: PageId) => {
-    setActivePage(page);
-    if (window.location.hash !== `#${page}`) {
-      window.history.replaceState(null, '', `#${page}`);
-    }
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, []);
+  const navigateTo = useCallback(
+    (page: PageId) => {
+      setActivePage(page);
+      if (window.location.hash !== `#${page}`) {
+        window.history.replaceState(null, '', `#${page}`);
+      }
+      resetScrollTopInstant();
+    },
+    [resetScrollTopInstant],
+  );
 
   const openConceptModal = useCallback((context?: string) => {
     setConceptContext(context);
     setConceptModalOpen(true);
   }, []);
 
-  const handleSendBriefToContact = useCallback((brief: DraftBrief) => {
-    setDraftBrief(brief);
-    setActivePage('about');
-    window.history.replaceState(null, '', '#about');
-    window.setTimeout(() => {
-      const formEl = document.getElementById('contact-form');
-      if (formEl) {
-        formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      } else {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    }, 60);
-  }, []);
+  const handleSendBriefToContact = useCallback(
+    (brief: DraftBrief) => {
+      setDraftBrief(brief);
+      setActivePage('about');
+      window.history.replaceState(null, '', '#about');
+      window.setTimeout(() => {
+        const formEl = document.getElementById('contact-form');
+        if (formEl) {
+          formEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          resetScrollTopInstant();
+        }
+      }, 60);
+    },
+    [resetScrollTopInstant],
+  );
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#070913] text-[#F8FAFC]">
+    <div
+      id="app-scroll-container"
+      ref={scrollContainerRef}
+      className="h-[100dvh] w-full overflow-x-hidden overflow-y-auto overscroll-y-none bg-[#080A0F] text-[#F8FAFC] md:h-auto md:min-h-screen md:overflow-visible"
+    >
       <Header
         activePage={activePage}
         onNavigate={navigateTo}
