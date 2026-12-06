@@ -40,6 +40,11 @@ export function Header({ activePage, onNavigate, onOpenConceptModal }: HeaderPro
     };
   }, [mobileMenuOpen]);
 
+  // Always close mobile menu whenever route changes (including footer links)
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [activePage]);
+
   const handleSelectPage = (page: PageId) => {
     setMobileMenuOpen(false);
     onNavigate(page);
@@ -58,10 +63,18 @@ export function Header({ activePage, onNavigate, onOpenConceptModal }: HeaderPro
         />
       )}
 
-      <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-200 lg:bg-transparent lg:px-6 lg:pt-4 ${
+          scrolled || mobileMenuOpen
+            ? 'border-b border-white/10 bg-[#070913]/98 shadow-[0_12px_36px_-12px_rgba(0,0,0,0.92)] lg:border-b-0 lg:shadow-none'
+            : 'border-b border-white/8 bg-[#070913]/92 lg:border-b-0'
+        }`}
+      >
         <div
-          className={`liquid-glass-header liquid-glass-sheen mx-auto max-w-[1200px] rounded-2xl transition-all duration-200 ${
-            scrolled ? 'py-2.5 px-4 sm:px-5' : 'py-3 px-4 sm:px-6'
+          className={`liquid-glass-header liquid-glass-sheen mx-auto max-w-[1200px] transition-all duration-200 lg:rounded-2xl ${
+            scrolled
+              ? 'px-4 py-2.5 sm:px-5'
+              : 'px-4 py-3 sm:px-6'
           }`}
         >
           <div className="flex items-center justify-between gap-4 lg:gap-8">
@@ -130,7 +143,7 @@ export function Header({ activePage, onNavigate, onOpenConceptModal }: HeaderPro
 
         {/* Dense, almost-opaque mobile dropdown panel */}
         {mobileMenuOpen && (
-          <div className="mx-auto mt-2.5 max-w-[1200px] overflow-hidden rounded-2xl border border-white/10 bg-[#0B0D12]/96 p-4 shadow-[0_28px_70px_-16px_rgba(0,0,0,0.95)] backdrop-blur-2xl lg:hidden">
+          <div className="mx-3 mt-2 mb-3 max-w-[1200px] overflow-hidden rounded-2xl border border-white/10 bg-[#0B0D12]/96 p-4 shadow-[0_28px_70px_-16px_rgba(0,0,0,0.95)] backdrop-blur-2xl sm:mx-6 lg:hidden">
             <nav className="flex flex-col gap-1" aria-label="Мобильная навигация">
               {NAV_ITEMS.map((item) => {
                 const isActive = activePage === item.id;

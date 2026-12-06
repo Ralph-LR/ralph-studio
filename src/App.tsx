@@ -30,6 +30,7 @@ export default function App() {
   useEffect(() => {
     const onHashChange = () => {
       setActivePage(readHashPage());
+      window.scrollTo({ top: 0, behavior: 'instant' });
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -40,7 +41,7 @@ export default function App() {
     if (window.location.hash !== `#${page}`) {
       window.history.replaceState(null, '', `#${page}`);
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
   const openConceptModal = useCallback((context?: string) => {
@@ -71,31 +72,33 @@ export default function App() {
       />
 
       <main className="w-full overflow-x-hidden">
-        {activePage === 'home' && (
-          <HomePage
-            onNavigate={navigateTo}
-            onOpenCase={setActiveCase}
-            onRequestConcept={openConceptModal}
-          />
-        )}
+        <div key={activePage} className="page-fade-in">
+          {activePage === 'home' && (
+            <HomePage
+              onNavigate={navigateTo}
+              onOpenCase={setActiveCase}
+              onRequestConcept={openConceptModal}
+            />
+          )}
 
-        {activePage === 'services' && (
-          <ServicesPage onSendBriefToContact={handleSendBriefToContact} />
-        )}
+          {activePage === 'services' && (
+            <ServicesPage onSendBriefToContact={handleSendBriefToContact} />
+          )}
 
-        {activePage === 'projects' && (
-          <ProjectsPage
-            onOpenCase={setActiveCase}
-            onRequestConcept={openConceptModal}
-          />
-        )}
+          {activePage === 'projects' && (
+            <ProjectsPage
+              onOpenCase={setActiveCase}
+              onRequestConcept={openConceptModal}
+            />
+          )}
 
-        {activePage === 'about' && (
-          <AboutContactPage
-            draftBrief={draftBrief}
-            onOpenPrivacy={() => setPrivacyOpen(true)}
-          />
-        )}
+          {activePage === 'about' && (
+            <AboutContactPage
+              draftBrief={draftBrief}
+              onOpenPrivacy={() => setPrivacyOpen(true)}
+            />
+          )}
+        </div>
       </main>
 
       <Footer
