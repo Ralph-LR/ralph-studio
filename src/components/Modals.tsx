@@ -1,4 +1,11 @@
-import { ArrowUpRight, ExternalLink, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Clock,
+  ExternalLink,
+  Layers,
+  ShieldCheck,
+  X,
+} from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import {
   STUDIO_EMAIL,
@@ -12,6 +19,7 @@ interface ModalShellProps {
   open: boolean;
   onClose: () => void;
   title: string;
+  headerBadge?: ReactNode;
   maxWidthClass?: string;
   children: ReactNode;
 }
@@ -20,6 +28,7 @@ function ModalShell({
   open,
   onClose,
   title,
+  headerBadge,
   maxWidthClass = 'max-w-2xl',
   children,
 }: ModalShellProps) {
@@ -44,17 +53,34 @@ function ModalShell({
       role="dialog"
       aria-modal="true"
       aria-label={title}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#04060E]/82 p-4 sm:p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md sm:p-6"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`liquid-glass relative max-h-[90vh] w-full ${maxWidthClass} overflow-y-auto rounded-3xl p-6 sm:p-8`}
+        className={`relative max-h-[90vh] w-full ${maxWidthClass} overflow-y-auto rounded-3xl border border-white/10 bg-[#0B0D12]/96 p-6 shadow-[0_32px_96px_-18px_rgba(0,0,0,0.96)] sm:p-8`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
-          <h3 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
-            {title}
-          </h3>
+        {/* Subtle top amber-indigo edge highlight */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-[#4F46E5]/20 via-[#818CF8]/85 to-[#F59E0B]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-8 top-0 h-20 opacity-45"
+          style={{
+            background:
+              'radial-gradient(65% 100% at 50% 0%, rgba(79,70,229,0.28) 0%, rgba(245,158,11,0.16) 45%, transparent 100%)',
+          }}
+        />
+
+        <div className="relative flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+          <div className="space-y-3">
+            {headerBadge}
+            <h3 className="font-display text-xl font-bold tracking-tight text-white sm:text-2xl">
+              {title}
+            </h3>
+          </div>
           <button
             type="button"
             onClick={onClose}
@@ -65,7 +91,7 @@ function ModalShell({
           </button>
         </div>
 
-        <div className="mt-6">{children}</div>
+        <div className="relative mt-6">{children}</div>
       </div>
     </div>
   );
@@ -253,6 +279,12 @@ interface QuickConceptModalProps {
   onOpenPrivacy: () => void;
 }
 
+const CONCEPT_GUARANTEES = [
+  { icon: Clock, label: 'Ответ за 15 мин' },
+  { icon: Layers, label: '2 варианта экрана' },
+  { icon: ShieldCheck, label: 'Без спама и звонков' },
+];
+
 export function QuickConceptModal({
   open,
   onClose,
@@ -266,17 +298,44 @@ export function QuickConceptModal({
       }
     : null;
 
+  const availabilityBadge = (
+    <div className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1">
+      <span
+        aria-hidden="true"
+        className="h-[6px] w-[6px] shrink-0 rounded-full bg-emerald-400 animate-pulse"
+      />
+      <span className="font-mono text-[11px] tracking-tight text-slate-300">
+        Свободно 2 слота на концепт на этой неделе
+      </span>
+    </div>
+  );
+
   return (
     <ModalShell
       open={open}
       onClose={onClose}
       title="Бесплатный концепт первого экрана за 24 часа"
+      headerBadge={availabilityBadge}
       maxWidthClass="max-w-xl"
     >
-      <p className="mb-5 text-sm leading-relaxed text-slate-300">
+      <p className="text-sm leading-relaxed text-slate-300">
         0 ₽ предоплаты. Пришлите ссылку на ваш текущий сайт или опишите направление —
         разработчик лично подготовит концепт главного экрана за 24 часа.
       </p>
+
+      {/* Monochrome 3-column guarantee bar (lucide-react, strokeWidth 1.5, zero emojis) */}
+      <div className="mt-5 mb-6 grid grid-cols-1 divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/[0.02] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        {CONCEPT_GUARANTEES.map(({ icon: Icon, label }) => (
+          <div
+            key={label}
+            className="flex items-center gap-2.5 px-3.5 py-3 text-xs font-medium text-slate-200 sm:justify-center"
+          >
+            <Icon className="h-4 w-4 shrink-0 text-slate-300" strokeWidth={1.5} />
+            <span className="whitespace-nowrap">{label}</span>
+          </div>
+        ))}
+      </div>
+
       <LeadForm draftBrief={brief} onOpenPrivacy={onOpenPrivacy} compact />
     </ModalShell>
   );

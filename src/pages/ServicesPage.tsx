@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Minus, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronDown, Minus, Plus } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import {
   buildGmailComposeUrl,
@@ -33,6 +33,15 @@ export function ServicesPage({ onSendBriefToContact }: ServicesPageProps) {
   const [urgent, setUrgent] = useState<boolean>(false);
   const [promoCode, setPromoCode] = useState<string>('');
   const [hoveredTariff, setHoveredTariff] = useState<TariffId | null>(null);
+  const [expandedTariffs, setExpandedTariffs] = useState<Record<TariffId, boolean>>({
+    redesign: false,
+    landing: false,
+    quiz: false,
+  });
+
+  const toggleTariffDetails = (id: TariffId) => {
+    setExpandedTariffs((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const selectedTariff = useMemo(
     () => TARIFFS.find((t) => t.id === selectedTariffId) ?? TARIFFS[1],
@@ -214,18 +223,48 @@ export function ServicesPage({ onSendBriefToContact }: ServicesPageProps) {
                       {tariff.audience}
                     </p>
 
-                    {/* Deliverables list — NO checkmarks ✓, clean editorial hairlines */}
+                    {/* Deliverables list — NO checkmarks ✓; mobile collapses items beyond first 3 */}
                     <ul className="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm text-slate-200">
-                      {tariff.deliverables.map((line) => (
-                        <li key={line} className="flex items-start gap-3">
-                          <span
-                            aria-hidden="true"
-                            className="mt-2.5 h-[1px] w-3 shrink-0 bg-[#F59E0B]"
-                          />
-                          <span className="leading-snug">{line}</span>
-                        </li>
-                      ))}
+                      {tariff.deliverables.map((line, lineIdx) => {
+                        const isExtraMobileItem = lineIdx >= 3;
+                        const isExpanded = expandedTariffs[tariff.id];
+                        return (
+                          <li
+                            key={line}
+                            className={`items-start gap-3 ${
+                              isExtraMobileItem && !isExpanded ? 'hidden md:flex' : 'flex'
+                            }`}
+                          >
+                            <span
+                              aria-hidden="true"
+                              className="mt-2.5 h-[1px] w-3 shrink-0 bg-[#F59E0B]"
+                            />
+                            <span className="leading-snug">{line}</span>
+                          </li>
+                        );
+                      })}
                     </ul>
+
+                    {tariff.deliverables.length > 3 && (
+                      <button
+                        type="button"
+                        onClick={() => toggleTariffDetails(tariff.id)}
+                        aria-expanded={expandedTariffs[tariff.id]}
+                        className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-slate-300 transition-colors hover:text-[#F59E0B] md:hidden"
+                      >
+                        <span>
+                          {expandedTariffs[tariff.id]
+                            ? 'Свернуть'
+                            : 'Показать весь состав работ'}
+                        </span>
+                        <ChevronDown
+                          strokeWidth={1.5}
+                          className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                            expandedTariffs[tariff.id] ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </button>
+                    )}
                   </div>
 
                   <div className="relative z-10 mt-8 pt-4">

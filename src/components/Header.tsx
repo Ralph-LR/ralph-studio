@@ -23,6 +23,23 @@ export function Header({ activePage, onNavigate, onOpenConceptModal }: HeaderPro
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  // Lock body scroll & close on ESC while mobile drawer is open
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   const handleSelectPage = (page: PageId) => {
     setMobileMenuOpen(false);
     onNavigate(page);
@@ -31,6 +48,16 @@ export function Header({ activePage, onNavigate, onOpenConceptModal }: HeaderPro
   return (
     <>
       <ScrollProgressBar />
+
+      {/* Fullscreen dark overlay behind open mobile menu */}
+      {mobileMenuOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 z-40 bg-black/80 backdrop-blur-sm lg:hidden"
+        />
+      )}
+
       <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
         <div
           className={`liquid-glass-header liquid-glass-sheen mx-auto max-w-[1200px] rounded-2xl transition-all duration-200 ${
@@ -88,20 +115,22 @@ export function Header({ activePage, onNavigate, onOpenConceptModal }: HeaderPro
                 Концепт за 24ч
               </MagneticButton>
 
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-100 transition-colors hover:bg-white/10 lg:hidden"
-              aria-label={mobileMenuOpen ? 'Закрыть меню' : 'Открыть меню'}
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-100 transition-colors hover:bg-white/10 lg:hidden"
+                aria-label={mobileMenuOpen ? 'Закрыть меню' : 'Открыть меню'}
+                aria-expanded={mobileMenuOpen}
+              >
+                {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
+            </div>
           </div>
         </div>
 
+        {/* Dense, almost-opaque mobile dropdown panel */}
         {mobileMenuOpen && (
-          <div className="mt-3 border-t border-white/10 pt-3 lg:hidden">
+          <div className="mx-auto mt-2.5 max-w-[1200px] overflow-hidden rounded-2xl border border-white/10 bg-[#0B0D12]/96 p-4 shadow-[0_28px_70px_-16px_rgba(0,0,0,0.95)] backdrop-blur-2xl lg:hidden">
             <nav className="flex flex-col gap-1" aria-label="Мобильная навигация">
               {NAV_ITEMS.map((item) => {
                 const isActive = activePage === item.id;
@@ -110,7 +139,7 @@ export function Header({ activePage, onNavigate, onOpenConceptModal }: HeaderPro
                     key={item.id}
                     type="button"
                     onClick={() => handleSelectPage(item.id)}
-                    className={`flex min-h-[44px] items-center justify-between rounded-xl px-3 text-left text-sm font-medium transition-colors ${
+                    className={`flex min-h-[46px] items-center justify-between rounded-xl px-4 text-left text-sm font-medium transition-colors ${
                       isActive
                         ? 'bg-white/[0.08] text-white'
                         : 'text-slate-300 hover:bg-white/[0.04] hover:text-white'
@@ -118,25 +147,27 @@ export function Header({ activePage, onNavigate, onOpenConceptModal }: HeaderPro
                   >
                     <span>{item.label}</span>
                     {isActive && (
-                      <span className="text-xs text-[#F59E0B]">Текущий раздел</span>
+                      <span className="font-mono text-[11px] text-[#F59E0B]">Активно</span>
                     )}
                   </button>
                 );
               })}
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenConceptModal();
-                }}
-                className="mt-2 flex min-h-[44px] items-center justify-center rounded-xl bg-[#F59E0B] px-4 text-sm font-semibold text-[#070913] transition-colors hover:bg-[#FBBF24]"
-              >
-                Получить бесплатный концепт за 24ч
-              </button>
+
+              <div className="mt-3 border-t border-white/10 pt-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenConceptModal();
+                  }}
+                  className="flex min-h-[46px] w-full items-center justify-center rounded-xl bg-[#F59E0B] px-4 text-sm font-semibold text-[#070913] transition-colors hover:bg-[#FBBF24]"
+                >
+                  Получить бесплатный концепт за 24ч
+                </button>
+              </div>
             </nav>
           </div>
         )}
-        </div>
       </header>
     </>
   );

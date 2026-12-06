@@ -12,6 +12,7 @@ import {
   DrawHairline,
   RevealDirectional,
   RevealHeading,
+  SpotlightCard,
 } from '../components/MotionPrimitives';
 
 interface AboutContactPageProps {
@@ -20,12 +21,13 @@ interface AboutContactPageProps {
 }
 
 export function AboutContactPage({ draftBrief, onOpenPrivacy }: AboutContactPageProps) {
-  const [openFaqId, setOpenFaqId] = useState<string | null>(FAQ_ITEMS[0].id);
+  // All FAQ items start collapsed by default
+  const [openFaqId, setOpenFaqId] = useState<string | null>(null);
 
   return (
-    <div className="space-y-36 pt-32 pb-24 sm:pt-40 lg:space-y-40">
-      {/* SECTION 1: STUDIO MANIFESTO */}
-      <section className="mx-auto max-w-[1200px] px-4 sm:px-6">
+    <div className="flex flex-col gap-24 pt-32 pb-24 sm:pt-40 md:gap-36 lg:gap-40">
+      {/* SECTION 1: STUDIO MANIFESTO (Always first) */}
+      <section className="order-1 mx-auto w-full max-w-[1200px] px-4 sm:px-6">
         <RevealHeading className="max-w-3xl">
           <p className="mb-3 text-xs font-medium tracking-[0.14em] text-[#F59E0B] uppercase">
             О студии RALPH &amp; CO
@@ -39,23 +41,50 @@ export function AboutContactPage({ draftBrief, onOpenPrivacy }: AboutContactPage
           </p>
         </RevealHeading>
 
-        <div className="mt-16">
+        {/* Mobile (<768px): Compact glass cards with large amber corner index */}
+        <div className="mt-10 grid grid-cols-1 gap-3.5 md:hidden">
+          {MANIFESTO_ITEMS.map((pillar, idx) => (
+            <RevealDirectional
+              key={`mob-${pillar.index}`}
+              direction="up"
+              delayMs={idx * 80}
+            >
+              <SpotlightCard className="liquid-glass-card relative overflow-hidden rounded-2xl p-5">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-4 right-5 font-display text-3xl font-extrabold leading-none tabular-nums text-[#F59E0B]/85"
+                >
+                  {pillar.index}
+                </span>
+                <h2 className="pr-14 font-display text-lg font-bold leading-snug tracking-tight text-white">
+                  {pillar.title}
+                </h2>
+                <p className="mt-2.5 text-[13px] leading-relaxed text-slate-300">
+                  {pillar.body}
+                </p>
+              </SpotlightCard>
+            </RevealDirectional>
+          ))}
+        </div>
+
+        {/* Desktop (>=768px): Editorial 12-column hairline rows */}
+        <div className="mt-16 hidden md:block">
           <DrawHairline accent />
           {MANIFESTO_ITEMS.map((pillar, idx) => (
             <div key={pillar.index}>
               <RevealDirectional direction="left" delayMs={idx * 100}>
-                <div className="grid grid-cols-1 gap-5 py-10 lg:grid-cols-12 lg:py-12">
-                  <div className="lg:col-span-2">
+                <div className="grid grid-cols-12 gap-5 py-10 lg:py-12">
+                  <div className="col-span-2">
                     <span className="font-display text-3xl font-extrabold tabular-nums text-[#F59E0B]">
                       {pillar.index}
                     </span>
                   </div>
-                  <div className="lg:col-span-4">
+                  <div className="col-span-4">
                     <h2 className="font-display text-2xl font-bold tracking-tight text-white">
                       {pillar.title}
                     </h2>
                   </div>
-                  <div className="lg:col-span-6">
+                  <div className="col-span-6">
                     <p className="text-[15px] leading-[1.7] text-slate-300">{pillar.body}</p>
                   </div>
                 </div>
@@ -66,57 +95,11 @@ export function AboutContactPage({ draftBrief, onOpenPrivacy }: AboutContactPage
         </div>
       </section>
 
-      {/* SECTION 2: FAQ ACCORDION */}
-      <section className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <RevealHeading className="lg:col-span-4">
-            <p className="mb-3 text-xs font-medium tracking-[0.14em] text-[#F59E0B] uppercase">
-              Частые вопросы
-            </p>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Всё по делу перед стартом
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-400">
-              Короткие ответы на главные вопросы о бесплатном концепте, коде, сроках и
-              условиях работы.
-            </p>
-          </RevealHeading>
-
-          <div className="lg:col-span-8">
-            <DrawHairline accent />
-            {FAQ_ITEMS.map((item, idx) => {
-              const isOpen = openFaqId === item.id;
-              return (
-                <div key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaqId(isOpen ? null : item.id)}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-6 py-6 text-left transition-colors hover:text-white"
-                  >
-                    <span className="font-display text-lg font-semibold text-white sm:text-xl">
-                      {item.question}
-                    </span>
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-slate-200 transition-transform duration-200">
-                      {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                    </span>
-                  </button>
-
-                  {isOpen && (
-                    <div className="pb-6 pr-12 text-[15px] leading-relaxed text-slate-300">
-                      {item.answer}
-                    </div>
-                  )}
-                  <DrawHairline delayMs={idx * 45} />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 3: DIRECT CONTACTS & LEAD FORM */}
-      <section id="contact-form" className="mx-auto max-w-[1200px] scroll-mt-28 px-4 sm:px-6">
+      {/* SECTION 2 ON MOBILE / SECTION 3 ON DESKTOP: DIRECT CONTACTS & LEAD FORM */}
+      <section
+        id="contact-form"
+        className="order-2 mx-auto w-full max-w-[1200px] scroll-mt-28 px-4 sm:px-6 md:order-3"
+      >
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left 5 columns: Direct channels */}
           <RevealDirectional direction="left" className="space-y-8 lg:col-span-5">
@@ -175,6 +158,55 @@ export function AboutContactPage({ draftBrief, onOpenPrivacy }: AboutContactPage
               defaultHeading="Заявка на бесплатный концепт за 24 часа"
             />
           </RevealDirectional>
+        </div>
+      </section>
+
+      {/* SECTION 3 ON MOBILE / SECTION 2 ON DESKTOP: COLLAPSED FAQ ACCORDION */}
+      <section className="order-3 mx-auto w-full max-w-[1200px] px-4 sm:px-6 md:order-2">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <RevealHeading className="lg:col-span-4">
+            <p className="mb-3 text-xs font-medium tracking-[0.14em] text-[#F59E0B] uppercase">
+              Частые вопросы
+            </p>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Всё по делу перед стартом
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-slate-400">
+              Короткие ответы на главные вопросы о бесплатном концепте, коде, сроках и
+              условиях работы.
+            </p>
+          </RevealHeading>
+
+          <div className="lg:col-span-8">
+            <DrawHairline accent />
+            {FAQ_ITEMS.map((item, idx) => {
+              const isOpen = openFaqId === item.id;
+              return (
+                <div key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqId(isOpen ? null : item.id)}
+                    aria-expanded={isOpen}
+                    className="flex w-full items-center justify-between gap-5 py-5 text-left transition-colors hover:text-white sm:py-6"
+                  >
+                    <span className="font-display text-base font-semibold text-white sm:text-xl">
+                      {item.question}
+                    </span>
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-slate-200 transition-transform duration-200">
+                      {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                    </span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="pb-6 pr-6 text-sm leading-relaxed text-slate-300 sm:pr-12 sm:text-[15px]">
+                      {item.answer}
+                    </div>
+                  )}
+                  <DrawHairline delayMs={idx * 45} />
+                </div>
+              );
+            })}
+          </div>
         </div>
       </section>
     </div>
