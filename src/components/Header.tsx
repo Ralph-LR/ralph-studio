@@ -1,0 +1,139 @@
+import { Menu, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { NAV_ITEMS, type PageId } from '../data/studioData';
+import { LiquidChromeMonogram } from './LiquidChromeLogo';
+
+interface HeaderProps {
+  activePage: PageId;
+  onNavigate: (page: PageId) => void;
+  onOpenConceptModal: () => void;
+}
+
+export function Header({ activePage, onNavigate, onOpenConceptModal }: HeaderProps) {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 28);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleSelectPage = (page: PageId) => {
+    setMobileMenuOpen(false);
+    onNavigate(page);
+  };
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div
+        className={`liquid-glass-header liquid-glass-sheen mx-auto max-w-[1200px] rounded-2xl transition-all duration-200 ${
+          scrolled ? 'py-2.5 px-4 sm:px-5' : 'py-3 px-4 sm:px-6'
+        }`}
+      >
+        <div className="flex items-center justify-between gap-4 lg:gap-8">
+          {/* Zone 1: Single-line Brand Wordmark with Liquid Chrome R&C Monogram */}
+          <button
+            type="button"
+            onClick={() => handleSelectPage('home')}
+            className="group flex shrink-0 items-center gap-3 whitespace-nowrap text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4F46E5]"
+            aria-label="RALPH & CO — На главную"
+          >
+            <LiquidChromeMonogram className="h-8 w-11 shrink-0 transition-transform duration-200 group-hover:scale-[1.03]" />
+            <span className="font-display text-[15px] font-bold tracking-[0.04em] text-white sm:text-base">
+              RALPH &amp; CO
+            </span>
+          </button>
+
+          {/* Zone 2: 4 clean single-line navigation links */}
+          <nav
+            aria-label="Основная навигация"
+            className="hidden items-center gap-7 lg:flex"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive = activePage === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => handleSelectPage(item.id)}
+                  className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4F46E5] ${
+                    isActive ? 'text-white' : 'text-slate-300 hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                  <span
+                    className={`absolute inset-x-0 -bottom-1 h-[1.5px] origin-left bg-gradient-to-r from-[#4F46E5] to-[#F59E0B] transition-transform duration-200 ${
+                      isActive ? 'scale-x-100' : 'scale-x-0'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </nav>
+
+          {/* Zone 3: Single Primary Action + mobile toggle */}
+          <div className="flex shrink-0 items-center gap-2.5">
+            <button
+              type="button"
+              onClick={onOpenConceptModal}
+              className="hidden shrink-0 whitespace-nowrap rounded-xl bg-[#F59E0B] px-4 py-2 text-xs font-semibold text-[#070913] transition-all duration-150 hover:bg-[#FBBF24] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F59E0B] sm:inline-flex"
+            >
+              Концепт за 24ч
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/12 bg-white/[0.04] text-slate-100 transition-colors hover:bg-white/10 lg:hidden"
+              aria-label={mobileMenuOpen ? 'Закрыть меню' : 'Открыть меню'}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className="mt-3 border-t border-white/10 pt-3 lg:hidden">
+            <nav className="flex flex-col gap-1" aria-label="Мобильная навигация">
+              {NAV_ITEMS.map((item) => {
+                const isActive = activePage === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleSelectPage(item.id)}
+                    className={`flex min-h-[44px] items-center justify-between rounded-xl px-3 text-left text-sm font-medium transition-colors ${
+                      isActive
+                        ? 'bg-white/[0.08] text-white'
+                        : 'text-slate-300 hover:bg-white/[0.04] hover:text-white'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span className="text-xs text-[#F59E0B]">Текущий раздел</span>
+                    )}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenConceptModal();
+                }}
+                className="mt-2 flex min-h-[44px] items-center justify-center rounded-xl bg-[#F59E0B] px-4 text-sm font-semibold text-[#070913] transition-colors hover:bg-[#FBBF24]"
+              >
+                Получить бесплатный концепт за 24ч
+              </button>
+            </nav>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+}

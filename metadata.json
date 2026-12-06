@@ -1,0 +1,6 @@
+{
+  "name": "RALPH & CO — Digital Web Studio",
+  "description": "Премиальная веб-студия «RALPH & CO»: авторские сайты без шаблонов и абонентской платы, бесплатный концепт первого экрана за 24 часа и 100% прав на чистый код.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
