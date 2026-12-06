@@ -5,6 +5,12 @@ import {
   type ProjectCategory,
   type ProjectItem,
 } from '../data/studioData';
+import {
+  DrawHairline,
+  MagneticButton,
+  RevealDirectional,
+  RevealHeading,
+} from '../components/MotionPrimitives';
 import { ProjectShowcaseCard } from '../components/ProjectShowcaseCard';
 
 interface ProjectsPageProps {
@@ -24,7 +30,7 @@ export function ProjectsPage({ onOpenCase, onRequestConcept }: ProjectsPageProps
     <div className="space-y-24 pt-32 pb-24 sm:pt-40">
       <section className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
+          <RevealHeading className="max-w-2xl">
             <p className="mb-3 text-xs font-medium tracking-[0.14em] text-[#F59E0B] uppercase">
               Портфолио студии
             </p>
@@ -33,9 +39,9 @@ export function ProjectsPage({ onOpenCase, onRequestConcept }: ProjectsPageProps
             </h1>
             <p className="mt-5 text-[15px] leading-relaxed text-slate-400 sm:text-lg">
               Каждый кейс можно посмотреть прямо в интерактивном окне, переключить на
-              обложку или открыть подробный разбор задачи и принятых решений.
+              авторскую обложку или открыть подробный разбор задачи и принятых решений.
             </p>
-          </div>
+          </RevealHeading>
 
           {/* Interactive Niche Filter Segmented Tabs */}
           <div
@@ -65,22 +71,29 @@ export function ProjectsPage({ onOpenCase, onRequestConcept }: ProjectsPageProps
           </div>
         </div>
 
-        {/* Filtered Grid */}
+        {/* Filtered Grid with Directional Stagger */}
         <div className="mt-14 grid grid-cols-1 gap-7 lg:grid-cols-2">
-          {filteredProjects.map((project) => (
-            <ProjectShowcaseCard
-              key={project.id}
-              project={project}
-              onOpenCase={onOpenCase}
-              onRequestConcept={onRequestConcept}
-            />
+          {filteredProjects.map((project, idx) => (
+            <RevealDirectional
+              key={`${activeFilter}-${project.id}`}
+              direction={idx % 2 === 0 ? 'left' : 'right'}
+              delayMs={(idx % 2) * 100}
+              className="h-full"
+            >
+              <ProjectShowcaseCard
+                project={project}
+                onOpenCase={onOpenCase}
+                onRequestConcept={onRequestConcept}
+              />
+            </RevealDirectional>
           ))}
         </div>
 
         {/* Bottom Editorial Callout */}
-        <div className="mt-24 border-t border-white/12 pt-12">
-          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
-            <div className="max-w-xl">
+        <div className="mt-24">
+          <DrawHairline accent />
+          <div className="flex flex-col items-start justify-between gap-6 pt-12 md:flex-row md:items-center">
+            <RevealHeading className="max-w-xl">
               <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
                 Нужен сайт для вашей ниши?
               </h2>
@@ -88,14 +101,14 @@ export function ProjectsPage({ onOpenCase, onRequestConcept }: ProjectsPageProps
                 Покажем, как будет выглядеть первый экран именно вашего бизнеса, уже завтра —
                 без предоплаты и обязательств.
               </p>
-            </div>
-            <button
+            </RevealHeading>
+            <MagneticButton
               type="button"
               onClick={() => onRequestConcept('Концепт из раздела Проекты')}
-              className="inline-flex min-h-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-[#F59E0B] px-6 py-3 text-sm font-semibold text-[#070913] transition-colors hover:bg-[#FBBF24]"
+              className="inline-flex min-h-[48px] shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-[#F59E0B] px-6 py-3 text-sm font-semibold text-[#070913] hover:bg-[#FBBF24] hover:shadow-[0_12px_32px_-8px_rgba(245,158,11,0.55)]"
             >
               Заказать бесплатный концепт
-            </button>
+            </MagneticButton>
           </div>
         </div>
       </section>

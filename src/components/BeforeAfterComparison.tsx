@@ -1,5 +1,10 @@
 import { ArrowLeftRight } from 'lucide-react';
 import { useCallback, useRef, useState, type PointerEvent } from 'react';
+import {
+  RevealDirectional,
+  RevealHeading,
+  SpotlightCard,
+} from './MotionPrimitives';
 
 type BeforePlatform = 'yandex' | 'tilda';
 
@@ -65,7 +70,7 @@ export function BeforeAfterComparison() {
   return (
     <section className="mx-auto max-w-[1200px] px-4 sm:px-6">
       <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <div className="max-w-2xl">
+        <RevealHeading className="max-w-2xl">
           <p className="mb-3 text-xs font-medium tracking-[0.14em] text-[#F59E0B] uppercase">
             Сравнение в реальном времени
           </p>
@@ -77,7 +82,7 @@ export function BeforeAfterComparison() {
             когда вместо типовой страницы на конструкторе бизнес получает продуманный сайт
             от RALPH &amp; CO.
           </p>
-        </div>
+        </RevealHeading>
 
         {/* Functional platform switch tabs */}
         <div
@@ -108,7 +113,8 @@ export function BeforeAfterComparison() {
       </div>
 
       {/* Interactive Comparison Frame */}
-      <div className="liquid-glass-card overflow-hidden rounded-3xl">
+      <RevealDirectional direction="up" delayMs={80}>
+        <SpotlightCard className="liquid-glass-card overflow-hidden rounded-3xl">
         {/* Dual Browser Address Bar */}
         <div className="grid grid-cols-1 border-b border-white/10 bg-[#0A0E1C] sm:grid-cols-2">
           <div className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-3 sm:border-r sm:border-b-0">
@@ -393,7 +399,8 @@ export function BeforeAfterComparison() {
             </button>
           </div>
         </div>
-      </div>
+      </SpotlightCard>
+      </RevealDirectional>
     </section>
   );
 }

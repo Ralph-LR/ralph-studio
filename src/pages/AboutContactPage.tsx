@@ -8,6 +8,11 @@ import {
   type DraftBrief,
 } from '../data/studioData';
 import { LeadForm } from '../components/LeadForm';
+import {
+  DrawHairline,
+  RevealDirectional,
+  RevealHeading,
+} from '../components/MotionPrimitives';
 
 interface AboutContactPageProps {
   draftBrief: DraftBrief | null;
@@ -21,7 +26,7 @@ export function AboutContactPage({ draftBrief, onOpenPrivacy }: AboutContactPage
     <div className="space-y-36 pt-32 pb-24 sm:pt-40 lg:space-y-40">
       {/* SECTION 1: STUDIO MANIFESTO */}
       <section className="mx-auto max-w-[1200px] px-4 sm:px-6">
-        <div className="max-w-3xl">
+        <RevealHeading className="max-w-3xl">
           <p className="mb-3 text-xs font-medium tracking-[0.14em] text-[#F59E0B] uppercase">
             О студии RALPH &amp; CO
           </p>
@@ -32,27 +37,30 @@ export function AboutContactPage({ draftBrief, onOpenPrivacy }: AboutContactPage
             Мы создаём сайты как инженерный и визуальный актив бизнеса — без конвейерных
             шаблонов, менеджеров-посредников и скрытой арендной платы конструкторам.
           </p>
-        </div>
+        </RevealHeading>
 
-        <div className="mt-16 border-t border-white/15">
-          {MANIFESTO_ITEMS.map((pillar) => (
-            <div
-              key={pillar.index}
-              className="grid grid-cols-1 gap-5 border-b border-white/10 py-10 lg:grid-cols-12 lg:py-12"
-            >
-              <div className="lg:col-span-2">
-                <span className="font-display text-3xl font-extrabold tabular-nums text-[#F59E0B]">
-                  {pillar.index}
-                </span>
-              </div>
-              <div className="lg:col-span-4">
-                <h2 className="font-display text-2xl font-bold tracking-tight text-white">
-                  {pillar.title}
-                </h2>
-              </div>
-              <div className="lg:col-span-6">
-                <p className="text-[15px] leading-[1.7] text-slate-300">{pillar.body}</p>
-              </div>
+        <div className="mt-16">
+          <DrawHairline accent />
+          {MANIFESTO_ITEMS.map((pillar, idx) => (
+            <div key={pillar.index}>
+              <RevealDirectional direction="left" delayMs={idx * 100}>
+                <div className="grid grid-cols-1 gap-5 py-10 lg:grid-cols-12 lg:py-12">
+                  <div className="lg:col-span-2">
+                    <span className="font-display text-3xl font-extrabold tabular-nums text-[#F59E0B]">
+                      {pillar.index}
+                    </span>
+                  </div>
+                  <div className="lg:col-span-4">
+                    <h2 className="font-display text-2xl font-bold tracking-tight text-white">
+                      {pillar.title}
+                    </h2>
+                  </div>
+                  <div className="lg:col-span-6">
+                    <p className="text-[15px] leading-[1.7] text-slate-300">{pillar.body}</p>
+                  </div>
+                </div>
+              </RevealDirectional>
+              <DrawHairline delayMs={idx * 90} />
             </div>
           ))}
         </div>
@@ -61,7 +69,7 @@ export function AboutContactPage({ draftBrief, onOpenPrivacy }: AboutContactPage
       {/* SECTION 2: FAQ ACCORDION */}
       <section className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <RevealHeading className="lg:col-span-4">
             <p className="mb-3 text-xs font-medium tracking-[0.14em] text-[#F59E0B] uppercase">
               Частые вопросы
             </p>
@@ -72,13 +80,14 @@ export function AboutContactPage({ draftBrief, onOpenPrivacy }: AboutContactPage
               Короткие ответы на главные вопросы о бесплатном концепте, коде, сроках и
               условиях работы.
             </p>
-          </div>
+          </RevealHeading>
 
-          <div className="border-t border-white/15 lg:col-span-8">
-            {FAQ_ITEMS.map((item) => {
+          <div className="lg:col-span-8">
+            <DrawHairline accent />
+            {FAQ_ITEMS.map((item, idx) => {
               const isOpen = openFaqId === item.id;
               return (
-                <div key={item.id} className="border-b border-white/10">
+                <div key={item.id}>
                   <button
                     type="button"
                     onClick={() => setOpenFaqId(isOpen ? null : item.id)}
@@ -88,7 +97,7 @@ export function AboutContactPage({ draftBrief, onOpenPrivacy }: AboutContactPage
                     <span className="font-display text-lg font-semibold text-white sm:text-xl">
                       {item.question}
                     </span>
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-slate-200">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 bg-white/[0.03] text-slate-200 transition-transform duration-200">
                       {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                     </span>
                   </button>
@@ -98,6 +107,7 @@ export function AboutContactPage({ draftBrief, onOpenPrivacy }: AboutContactPage
                       {item.answer}
                     </div>
                   )}
+                  <DrawHairline delayMs={idx * 45} />
                 </div>
               );
             })}
@@ -109,8 +119,8 @@ export function AboutContactPage({ draftBrief, onOpenPrivacy }: AboutContactPage
       <section id="contact-form" className="mx-auto max-w-[1200px] scroll-mt-28 px-4 sm:px-6">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left 5 columns: Direct channels */}
-          <div className="space-y-8 lg:col-span-5">
-            <div>
+          <RevealDirectional direction="left" className="space-y-8 lg:col-span-5">
+            <RevealHeading>
               <p className="mb-3 text-xs font-medium tracking-[0.14em] text-[#F59E0B] uppercase">
                 Прямая связь
               </p>
@@ -121,7 +131,7 @@ export function AboutContactPage({ draftBrief, onOpenPrivacy }: AboutContactPage
                 Заполните форму справа или напишите напрямую в Gmail — отвечаем лично в
                 течение нескольких часов.
               </p>
-            </div>
+            </RevealHeading>
 
             <div className="space-y-4 border-t border-white/10 pt-6">
               <div>
@@ -155,16 +165,16 @@ export function AboutContactPage({ draftBrief, onOpenPrivacy }: AboutContactPage
                 заявки на этой странице.
               </div>
             </div>
-          </div>
+          </RevealDirectional>
 
           {/* Right 7 columns: Lead Form */}
-          <div className="lg:col-span-7">
+          <RevealDirectional direction="right" delayMs={100} className="lg:col-span-7">
             <LeadForm
               draftBrief={draftBrief}
               onOpenPrivacy={onOpenPrivacy}
               defaultHeading="Заявка на бесплатный концепт за 24 часа"
             />
-          </div>
+          </RevealDirectional>
         </div>
       </section>
     </div>

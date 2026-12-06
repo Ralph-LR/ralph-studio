@@ -1,3 +1,7 @@
+import lsaCoverImg from '../assets/images/project_lsa_moscow_1796582771455.jpg';
+import vyhpolCoverImg from '../assets/images/project_vyhpol_nb_1796582770251.jpg';
+import horecaCoverImg from '../assets/images/project_horeca_upcoming_1796582771832.jpg';
+
 export type PageId = 'home' | 'services' | 'projects' | 'about';
 
 export type ProjectCategory = 'all' | 'auto' | 'horeca' | 'services';
@@ -104,7 +108,7 @@ export const PROJECTS: ProjectItem[] = [
     status: 'live',
     url: 'https://ralph-lr.github.io/lsa-moscow/',
     displayUrl: 'ralph-lr.github.io/lsa-moscow',
-    coverImage: '/src/assets/images/project_lsa_moscow_1796582771455.jpg',
+    coverImage: lsaCoverImg,
     tagline: 'Премиальный пошив салонов, алькантара и реставрация интерьера',
     summary:
       'Тёмная архитектурная витрина московского автоателье с упором на фактуру материалов, понятный прайс-лист и мгновенную запись на расчёт.',
@@ -129,7 +133,7 @@ export const PROJECTS: ProjectItem[] = [
     status: 'live',
     url: 'https://ralph-lr.github.io/vyhpol-nb/',
     displayUrl: 'ralph-lr.github.io/vyhpol-nb',
-    coverImage: '/src/assets/images/project_vyhpol_nb_1796582770251.jpg',
+    coverImage: vyhpolCoverImg,
     tagline: 'Тюнинг, изготовление и ремонт выхлопных систем на заказ',
     summary:
       'Технологичный посадочный сайт для мастерской по тюнингу выхлопа: чистая структура услуг, акцент на инженерной точности сварки и быстрая точка входа для консультации.',
@@ -152,7 +156,7 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: 'Кафе / HoReCa',
     year: '2026',
     status: 'upcoming',
-    coverImage: '/src/assets/images/project_horeca_upcoming_1796582771832.jpg',
+    coverImage: horecaCoverImg,
     tagline: 'Интерактивное меню, бронирование столиков и атмосфера пространства',
     summary:
       'Проект в активной разработке: редакционная подача сезонного меню, карточка локации и мобильный сценарий бронирования за два касания.',

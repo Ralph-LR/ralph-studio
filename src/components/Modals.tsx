@@ -6,6 +6,7 @@ import {
   type ProjectItem,
 } from '../data/studioData';
 import { LeadForm } from './LeadForm';
+import { ProjectCoverPoster } from './ProjectShowcaseCard';
 
 interface ModalShellProps {
   open: boolean;
@@ -107,16 +108,9 @@ export function CaseStudyModal({
         </div>
 
         {/* Cover visual */}
-        {project.coverImage && (
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#070913]">
-            <img
-              src={project.coverImage}
-              alt={project.title}
-              referrerPolicy="no-referrer"
-              className="aspect-[16/9] w-full object-cover"
-            />
-          </div>
-        )}
+        <div className="aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#070913]">
+          <ProjectCoverPoster project={project} />
+        </div>
 
         {/* Metrics strip */}
         <div className="grid grid-cols-1 gap-4 border-y border-white/10 py-5 sm:grid-cols-3">

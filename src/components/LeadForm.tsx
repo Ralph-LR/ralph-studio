@@ -5,6 +5,7 @@ import {
   STUDIO_EMAIL,
   type DraftBrief,
 } from '../data/studioData';
+import { MagneticButton, SpotlightCard } from './MotionPrimitives';
 
 interface LeadFormProps {
   draftBrief?: DraftBrief | null;
@@ -135,11 +136,11 @@ export function LeadForm({
     );
   }
 
-  return (
+  const formBody = (
     <form
       onSubmit={handleSubmit}
       noValidate
-      className={compact ? 'space-y-4' : 'liquid-glass-card rounded-3xl p-6 sm:p-8 space-y-5'}
+      className={compact ? 'space-y-4' : 'space-y-5'}
     >
       {defaultHeading && (
         <div className="mb-2">
@@ -255,13 +256,21 @@ export function LeadForm({
         </div>
       )}
 
-      <button
+      <MagneticButton
         type="submit"
-        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#F59E0B] px-6 py-3 text-sm font-semibold text-[#070913] transition-all duration-150 hover:bg-[#FBBF24] active:scale-[0.99]"
+        className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#F59E0B] px-6 py-3 text-sm font-semibold text-[#070913] hover:bg-[#FBBF24] hover:shadow-[0_12px_32px_-8px_rgba(245,158,11,0.55)]"
       >
         <span>Сформировать заявку на концепт</span>
         <ArrowUpRight className="h-4 w-4" />
-      </button>
+      </MagneticButton>
     </form>
+  );
+
+  if (compact) return formBody;
+
+  return (
+    <SpotlightCard className="liquid-glass-card rounded-3xl p-6 sm:p-8">
+      {formBody}
+    </SpotlightCard>
   );
 }
