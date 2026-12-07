@@ -1,4 +1,4 @@
-import { ArrowUpRight, ExternalLink, Eye, Globe } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, Eye, Globe, Plus, X } from 'lucide-react';
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { ProjectItem } from '../data/studioData';
 import { LiquidChromeMonogram } from './LiquidChromeLogo';
@@ -137,18 +137,21 @@ interface ProjectShowcaseCardProps {
   project: ProjectItem;
   onOpenCase: (project: ProjectItem) => void;
   onRequestConcept: (projectTitle?: string) => void;
+  compactDetails?: boolean;
 }
 
 export function ProjectShowcaseCard({
   project,
   onOpenCase,
   onRequestConcept,
+  compactDetails = false,
 }: ProjectShowcaseCardProps) {
   const frameRef = useRef<HTMLDivElement | null>(null);
   const mediaParallaxRef = useRef<HTMLDivElement | null>(null);
   const [iframeScale, setIframeScale] = useState(0.38);
   const [viewMode, setViewMode] = useState<'live' | 'cover'>('live');
   const [iframeLoaded, setIframeLoaded] = useState(false);
+  const [detailsOpen, setDetailsOpen] = useState(false);
 
   useEffect(() => {
     const el = frameRef.current;
@@ -191,12 +194,16 @@ export function ProjectShowcaseCard({
     <SpotlightCard
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="liquid-glass-card liquid-glass-sheen group flex h-full flex-col justify-between overflow-hidden rounded-3xl p-5 sm:p-6"
+      className={`liquid-glass-card liquid-glass-sheen group flex h-full flex-col justify-between overflow-hidden rounded-3xl ${
+        compactDetails ? 'p-4 sm:p-5' : 'p-5 sm:p-6'
+      }`}
     >
       {/* Glass Showcase Viewport */}
       <div
         ref={frameRef}
-        className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-white/10 bg-[#070913]"
+        className={`relative w-full overflow-hidden rounded-2xl border border-white/10 bg-[#070913] ${
+          compactDetails ? 'aspect-[16/9]' : 'aspect-[16/10]'
+        }`}
       >
         {/* Parallax media wrapper */}
         <div
@@ -295,9 +302,9 @@ export function ProjectShowcaseCard({
       </div>
 
       {/* Editorial Card Footer — Zero Pill Metadata */}
-      <div className="mt-6 flex flex-1 flex-col justify-between">
+      <div className={`${compactDetails ? 'mt-4' : 'mt-6'} flex flex-1 flex-col justify-between`}>
         <div>
-          <div className="flex items-center gap-2 text-xs text-slate-400">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-400">
             <span>{project.categoryLabel}</span>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">{project.year}</span>
@@ -305,45 +312,107 @@ export function ProjectShowcaseCard({
             <span>{project.turnaround}</span>
           </div>
 
-          <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-white">
+          <h3
+            className={`mt-1.5 font-display font-bold tracking-tight text-white ${
+              compactDetails ? 'text-xl sm:text-2xl' : 'text-2xl'
+            }`}
+          >
             {project.title}
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-300">{project.summary}</p>
+          <p
+            className={`mt-1.5 text-sm leading-relaxed text-slate-300 ${
+              compactDetails ? 'line-clamp-2' : ''
+            }`}
+          >
+            {project.summary}
+          </p>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-          {isOpenSlot ? (
-            <MagneticButton
-              type="button"
-              onClick={() => onRequestConcept('Индивидуальный проект в портфолио')}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#F59E0B] px-4 py-2 text-xs font-semibold text-[#070913] hover:bg-[#FBBF24] sm:text-sm"
-            >
-              <span>Запросить бесплатный концепт</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </MagneticButton>
-          ) : (
-            <>
+        <div className={`${compactDetails ? 'mt-4 pt-3.5' : 'mt-6 pt-4'} border-t border-white/10`}>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            {isOpenSlot ? (
+              <MagneticButton
+                type="button"
+                onClick={() => onRequestConcept('Индивидуальный проект в портфолио')}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#F59E0B] px-4 py-2 text-xs font-semibold text-[#070913] hover:bg-[#FBBF24] sm:text-sm"
+              >
+                <span>Запросить бесплатный концепт</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </MagneticButton>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => onOpenCase(project)}
+                  className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-[#F59E0B]"
+                >
+                  <span>Разбор задачи и решения</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </button>
+
+                {isLive && project.url && (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/12 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/30 hover:text-white"
+                  >
+                    <span>Открыть сайт</span>
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </>
+            )}
+          </div>
+
+          {/* Expandable Details Footnote for Projects Page (PC + Mobile) */}
+          {compactDetails && (
+            <div className="mt-2 border-t border-white/10 pt-1">
               <button
                 type="button"
-                onClick={() => onOpenCase(project)}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-white transition-colors hover:text-[#F59E0B]"
+                onClick={() => setDetailsOpen((prev) => !prev)}
+                aria-expanded={detailsOpen}
+                className="flex min-h-[44px] w-full items-center justify-between gap-3 text-left text-xs font-semibold tracking-wide text-slate-300 transition-colors hover:text-[#F59E0B] sm:text-[13px]"
               >
-                <span>Разбор задачи и решения</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <span>Детали проекта</span>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-white/[0.03] text-slate-200">
+                  {detailsOpen ? (
+                    <X className="h-3.5 w-3.5 text-[#F59E0B]" strokeWidth={1.75} />
+                  ) : (
+                    <Plus className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  )}
+                </span>
               </button>
 
-              {isLive && project.url && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/12 px-3 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-white/30 hover:text-white"
-                >
-                  <span>Открыть сайт</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              )}
-            </>
+              <div
+                className={`grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  detailsOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                }`}
+              >
+                <div className="min-h-0 overflow-hidden">
+                  <div className="space-y-3 border-t border-white/10 pt-3.5 pb-1.5 text-xs leading-relaxed text-slate-300 sm:text-[13px]">
+                    <div className="min-w-0">
+                      <span className="block font-semibold text-[#F59E0B]">Задача</span>
+                      <p className="mt-1 break-words [overflow-wrap:anywhere] text-slate-300">
+                        {project.task}
+                      </p>
+                    </div>
+                    <div className="min-w-0 border-t border-white/8 pt-2.5">
+                      <span className="block font-semibold text-[#F59E0B]">Решение</span>
+                      <p className="mt-1 break-words [overflow-wrap:anywhere] text-slate-200">
+                        {project.solution}
+                      </p>
+                    </div>
+                    <div className="min-w-0 border-t border-white/8 pt-2.5">
+                      <span className="block font-semibold text-[#F59E0B]">Стек и сроки</span>
+                      <p className="mt-1 break-words [overflow-wrap:anywhere] text-slate-300">
+                        {project.stack.join(' · ')} · Срок: {project.turnaround}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           )}
         </div>
       </div>

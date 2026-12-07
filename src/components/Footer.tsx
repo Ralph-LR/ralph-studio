@@ -152,7 +152,7 @@ export function Footer({ activePage, onNavigate, onOpenPrivacy }: FooterProps) {
       </div>
 
       {/* Giant Edge-to-Edge Liquid Chrome RALPH & CO Wordmark */}
-      <div className="mx-auto w-full max-w-[1600px] px-2 pb-2 sm:px-4">
+      <div className="mx-auto w-full max-w-[1600px] px-2 pb-16 sm:px-4 sm:pb-4">
         <LiquidChromeFooterWordmark />
       </div>
     </footer>

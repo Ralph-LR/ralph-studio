@@ -27,7 +27,10 @@ export function AboutContactPage({ draftBrief, onOpenPrivacy }: AboutContactPage
   return (
     <div className="flex flex-col gap-24 pt-32 pb-24 sm:pt-40 md:gap-36 lg:gap-40">
       {/* SECTION 1: STUDIO MANIFESTO (Always first) */}
-      <section className="order-1 mx-auto w-full max-w-[1200px] px-4 sm:px-6">
+      <section
+        id="about-manifesto"
+        className="order-1 mx-auto w-full max-w-[1200px] scroll-mt-28 px-4 sm:px-6"
+      >
         <RevealHeading className="max-w-3xl">
           <p className="mb-3 text-xs font-medium tracking-[0.14em] text-[#F59E0B] uppercase">
             О студии RALPH &amp; CO
@@ -162,7 +165,10 @@ export function AboutContactPage({ draftBrief, onOpenPrivacy }: AboutContactPage
       </section>
 
       {/* SECTION 3 ON MOBILE / SECTION 2 ON DESKTOP: COLLAPSED FAQ ACCORDION */}
-      <section className="order-3 mx-auto w-full max-w-[1200px] px-4 sm:px-6 md:order-2">
+      <section
+        id="about-faq"
+        className="order-3 mx-auto w-full max-w-[1200px] scroll-mt-28 px-4 sm:px-6 md:order-2"
+      >
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <RevealHeading className="lg:col-span-4">
             <p className="mb-3 text-xs font-medium tracking-[0.14em] text-[#F59E0B] uppercase">

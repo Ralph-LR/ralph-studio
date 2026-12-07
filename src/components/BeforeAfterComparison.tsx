@@ -68,7 +68,10 @@ export function BeforeAfterComparison() {
   const meta = PLATFORM_META[platform];
 
   return (
-    <section className="mx-auto max-w-[1200px] px-4 sm:px-6">
+    <section
+      id="home-comparison"
+      className="mx-auto max-w-[1200px] scroll-mt-28 px-4 sm:px-6"
+    >
       <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <RevealHeading className="max-w-2xl">
           <p className="mb-3 text-xs font-medium tracking-[0.14em] text-[#F59E0B] uppercase">

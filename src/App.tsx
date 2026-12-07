@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { BackToTopButton } from './components/BackToTopButton';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import {
@@ -106,6 +107,8 @@ export default function App() {
         onNavigate={navigateTo}
         onOpenPrivacy={() => setPrivacyOpen(true)}
       />
+
+      <BackToTopButton />
 
       <CaseStudyModal
         project={activeCase}

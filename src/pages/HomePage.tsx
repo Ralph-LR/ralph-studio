@@ -70,7 +70,10 @@ export function HomePage({ onNavigate, onOpenCase, onRequestConcept }: HomePageP
   return (
     <div className="pb-20">
       {/* SECTION 1: HERO OVER 3D THREE.JS SHADERGRADIENT */}
-      <section className="relative flex min-h-[94vh] flex-col justify-between overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
+      <section
+        id="home-hero"
+        className="relative flex min-h-[94vh] flex-col justify-between overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24"
+      >
         <HeroShaderCanvas />
 
         <div className="relative z-10 mx-auto flex w-full max-w-[1200px] flex-1 flex-col justify-between px-4 sm:px-6">
@@ -180,7 +183,10 @@ export function HomePage({ onNavigate, onOpenCase, onRequestConcept }: HomePageP
         <BeforeAfterComparison />
 
         {/* SECTION 3: EDITORIAL COMPARISON "БЕСПЛАТНО — НЕ ЗНАЧИТ ВЫГОДНО" */}
-        <section className="mx-auto max-w-[1200px] px-4 sm:px-6">
+        <section
+          id="home-economy"
+          className="mx-auto max-w-[1200px] scroll-mt-28 px-4 sm:px-6"
+        >
           <RevealHeading className="mb-14 max-w-3xl">
             <p className="mb-3 text-xs font-medium tracking-[0.14em] text-[#F59E0B] uppercase">
               Экономика сайта
@@ -271,7 +277,10 @@ export function HomePage({ onNavigate, onOpenCase, onRequestConcept }: HomePageP
         </section>
 
         {/* SECTION 4: PROJECT SHOWCASE */}
-        <section className="mx-auto max-w-[1200px] px-4 sm:px-6">
+        <section
+          id="home-projects"
+          className="mx-auto max-w-[1200px] scroll-mt-28 px-4 sm:px-6"
+        >
           <div className="mb-12 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <RevealHeading className="max-w-2xl">
               <p className="mb-3 text-xs font-medium tracking-[0.14em] text-[#F59E0B] uppercase">

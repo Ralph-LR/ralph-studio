@@ -28,7 +28,10 @@ export function ProjectsPage({ onOpenCase, onRequestConcept }: ProjectsPageProps
 
   return (
     <div className="space-y-24 pt-32 pb-24 sm:pt-40">
-      <section className="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <section
+        id="projects-catalog"
+        className="mx-auto max-w-[1200px] scroll-mt-28 px-4 sm:px-6"
+      >
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <RevealHeading className="max-w-2xl">
             <p className="mb-3 text-xs font-medium tracking-[0.14em] text-[#F59E0B] uppercase">
@@ -39,7 +42,7 @@ export function ProjectsPage({ onOpenCase, onRequestConcept }: ProjectsPageProps
             </h1>
             <p className="mt-5 text-[15px] leading-relaxed text-slate-400 sm:text-lg">
               Каждый кейс можно посмотреть прямо в интерактивном окне, переключить на
-              авторскую обложку или открыть подробный разбор задачи и принятых решений.
+              авторскую обложку или раскрыть детали проекта прямо в карточке.
             </p>
           </RevealHeading>
 
@@ -71,8 +74,8 @@ export function ProjectsPage({ onOpenCase, onRequestConcept }: ProjectsPageProps
           </div>
         </div>
 
-        {/* Filtered Grid with Directional Stagger */}
-        <div className="mt-14 grid grid-cols-1 gap-7 lg:grid-cols-2">
+        {/* Filtered Grid with Compact Cards & Expandable Footnote Details */}
+        <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {filteredProjects.map((project, idx) => (
             <RevealDirectional
               key={`${activeFilter}-${project.id}`}
@@ -84,13 +87,14 @@ export function ProjectsPage({ onOpenCase, onRequestConcept }: ProjectsPageProps
                 project={project}
                 onOpenCase={onOpenCase}
                 onRequestConcept={onRequestConcept}
+                compactDetails
               />
             </RevealDirectional>
           ))}
         </div>
 
         {/* Bottom Editorial Callout */}
-        <div className="mt-24">
+        <div id="projects-cta" className="mt-24 scroll-mt-28">
           <DrawHairline accent />
           <div className="flex flex-col items-start justify-between gap-6 pt-12 md:flex-row md:items-center">
             <RevealHeading className="max-w-xl">

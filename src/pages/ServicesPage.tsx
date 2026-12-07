@@ -147,7 +147,10 @@ export function ServicesPage({ onSendBriefToContact }: ServicesPageProps) {
   return (
     <div className="space-y-36 pt-32 pb-24 sm:pt-40 lg:space-y-40">
       {/* SECTION 1: EDITORIAL INTRO & 3 TARIFFS */}
-      <section className="mx-auto max-w-[1200px] px-4 sm:px-6">
+      <section
+        id="services-tariffs"
+        className="mx-auto max-w-[1200px] scroll-mt-28 px-4 sm:px-6"
+      >
         <RevealHeading className="max-w-3xl">
           <p className="mb-3 text-xs font-medium tracking-[0.14em] text-[#F59E0B] uppercase">
             Услуги и цены
