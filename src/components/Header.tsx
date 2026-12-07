@@ -15,29 +15,19 @@ export function Header({ activePage, onNavigate, onOpenConceptModal }: HeaderPro
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const scrollEl = document.getElementById('app-scroll-container');
     const onScroll = () => {
-      const containerTop = scrollEl ? scrollEl.scrollTop : 0;
-      setScrolled(window.scrollY > 24 || containerTop > 24);
+      setScrolled(window.scrollY > 24);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    scrollEl?.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      scrollEl?.removeEventListener('scroll', onScroll);
-    };
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Lock body & mobile viewport container scroll & close on ESC while mobile drawer is open
+  // Lock body scroll ONLY while mobile menu is open, and close on ESC
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const prevOverflow = document.body.style.overflow;
-    const scrollEl = document.getElementById('app-scroll-container');
-    const prevInnerOverflow = scrollEl ? scrollEl.style.overflowY : '';
-
     document.body.style.overflow = 'hidden';
-    if (scrollEl) scrollEl.style.overflowY = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileMenuOpen(false);
@@ -46,7 +36,6 @@ export function Header({ activePage, onNavigate, onOpenConceptModal }: HeaderPro
 
     return () => {
       document.body.style.overflow = prevOverflow;
-      if (scrollEl) scrollEl.style.overflowY = prevInnerOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [mobileMenuOpen]);

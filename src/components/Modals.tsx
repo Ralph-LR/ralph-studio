@@ -38,15 +38,10 @@ function ModalShell({
       if (e.key === 'Escape') onClose();
     };
     const prevOverflow = document.body.style.overflow;
-    const scrollEl = document.getElementById('app-scroll-container');
-    const prevInnerOverflow = scrollEl ? scrollEl.style.overflowY : '';
-
     document.body.style.overflow = 'hidden';
-    if (scrollEl) scrollEl.style.overflowY = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
-      if (scrollEl) scrollEl.style.overflowY = prevInnerOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [open, onClose]);

@@ -63,22 +63,14 @@ export function ScrollProgressBar() {
 
   useEffect(() => {
     let rafId = 0;
-    const scrollEl = document.getElementById('app-scroll-container');
 
     const update = () => {
       rafId = 0;
       const el = barRef.current;
       if (!el) return;
-
-      let progress = 0;
-      if (scrollEl && window.innerWidth < 768) {
-        const maxInner = Math.max(1, scrollEl.scrollHeight - scrollEl.clientHeight);
-        progress = Math.min(1, Math.max(0, scrollEl.scrollTop / maxInner));
-      } else {
-        const doc = document.documentElement;
-        const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-        progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      }
+      const doc = document.documentElement;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
       el.style.transform = `scaleX(${progress})`;
     };
 
@@ -91,16 +83,13 @@ export function ScrollProgressBar() {
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
-    scrollEl?.addEventListener('scroll', onScroll, { passive: true });
     const bodyObserver = new ResizeObserver(onScroll);
     bodyObserver.observe(document.body);
-    if (scrollEl) bodyObserver.observe(scrollEl);
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
-      scrollEl?.removeEventListener('scroll', onScroll);
       bodyObserver.disconnect();
     };
   }, []);

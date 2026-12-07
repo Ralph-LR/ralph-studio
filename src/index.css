@@ -16,31 +16,22 @@
   body,
   #root {
     background-color: #080A0F;
-    overscroll-behavior: none;
+    overscroll-behavior-y: none;
   }
 
   html {
     color: #F8FAFC;
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
     color: #F8FAFC;
     letter-spacing: 0.008em;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  @media (max-width: 767px) {
-    html,
-    body,
-    #root {
-      height: 100dvh;
-      overflow: hidden;
-    }
   }
 
   h1,
